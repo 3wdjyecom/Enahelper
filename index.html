@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ena ULC帮助文档</title>
+    <link rel="icon" href="Ena.ico" type="image/x-icon">
+</head>
+<body>
+    <h1 style="text-align:center ;">Ena Unpack-Look-Convert</h1>
+    <div>
+        <a href="https://github.com/3wdjyecom/Ena-Unpack-look-convert">项目开源</a><br>
+            <a href="https://github.com/3wdjyecom/Ena-Unpack-look-convert/releases">下载发布版</a>
+        <h2>一、获取后如何编译</h2>
+        <div>
+            
+            以下是编译方式：
+            <div class="codeblock">
+                <button class="copy" data-target="c1" title="复制">
+                    复制
+                </button>
+                <pre><code id="c1">dotnet build "Yoshino USC.csproj" -c Release<br>
+                dotnet run --project "Yoshino USC.csproj"</code></pre>
+            </div>
+
+            <p>重新生成单文件发布版：</p>
+            <div class="codeblock">
+            <button class="copy" data-target="c2" title="复制">
+                复制
+            </button>
+            <pre><code id="c2">dotnet publish "Yoshino USC.csproj" -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o "发布"</code></pre>
+            </div>
+            
+        </div>
+        <div>
+        <h2>二、关于本程序所支持的文件类型</h2>
+            <div>
+                <table border="1">
+                    <thead>
+                        <tr>
+                        <th>文件后缀</th>
+                        <th>文件存储类型</th>
+                        <th>文件作用</th>
+                        <th>验证状态</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>tlg</td>
+                            <td>图片</td>
+                            <td>一种存储图片的格式，用于krkr引擎存储立绘，按钮等</td>
+                            <td>已验证tlg5解析和导出为图片，tlg6未验证</td>
+                        </tr>
+                        <tr>
+                            <td>pimg</td>
+                            <td>图片</td>
+                            <td>一种存储tlg的压缩包格式，用于krkr引擎存储CG等</td>
+                            <td>已验证差分合成和导出单张原图</td>
+                        </tr>
+                        <tr>
+                            <td>mtn</td>
+                            <td>图片和动画</td>
+                            <td>一种存储标题画面和SD动图的格式，可以被krkr引擎播放</td>
+                            <td>已验证查看内部内容和渲染动画</td>
+                        </tr>
+                        <tr>
+                            <td>amv</td>
+                            <td>视频</td>
+                            <td>全名alphamovie,用于krkr存储带alpha通道的视频</td>
+                            <td>已验证播放和导出为常规格式，转换为此格式</td>
+                        </tr>
+                        <tr>
+                            <td>ogg/opus/mp3</td>
+                            <td>音频</td>
+                            <td>---</td>
+                            <td>已验证播放和转换</td>
+                        </tr>
+                        <tr>
+                            <td>wmv/mp4</td>
+                            <td>视频</td>
+                            <td>---</td>
+                            <td>已验证播放和转换</td>
+                        </tr>
+                        <tr>
+                            <td>ks.scn</td>
+                            <td>脚本</td>
+                            <td>krkr的格式，用于对语音文件名、对话的存储</td>
+                            <td>已验证查看和提取剧本</td>
+                        </tr>
+                        <tr>
+                            <td>tjs</td>
+                            <td>脚本</td>
+                            <td>krkr的脚本格式，用于krkr执行</td>
+                            <td>已集成反编译，可以还原出原始脚本</td>
+                        </tr>
+                        <tr>
+                            <td>csv</td>
+                            <td>表格</td>
+                            <td>存储列表</td>
+                            <td>已验证查看</td>
+                        </tr>
+                    </tbody>
+                    
+                </table>
+                <h2>三、使用教程</h2>
+                <div>会使用到的工具</div>
+                <a href="https://ffmpeg.org/download.html" target="_blank">FFmpeg</a><br>
+                <a href="https://github.com/crskycode/KrkrDump/releases" target="_blank">krkrdump</a><br>
+                <a href="https://github.com/UlyssesWu/FreeMote/releases" target="_blank">FreeMoteViewer</a><br>
+                <h3>1.tlg转常规图片</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击格式选择框，找到目标格式即可转换</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后即可点击确定单文件转换</li>
+                </ul>
+                <h3>2.pimg合成与导出</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击CG差分，找到合适的表情后点击导出</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后按照上述步骤合成差分</li>
+                </ul>
+                <h3>3.mtn导出与预览动画</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击渲染动画，点击 ^ 按钮，找到导出为Mp4，通过键盘上的← →切换图层</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后按照上述步骤合成动画</li>
+                </ul>
+                <h3>4.媒体文件导出</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击格式选择框，找到目标格式即可转换</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后按照上述步骤导出</li>
+                </ul>
+                <h3>4.媒体文件导出</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击格式选择框，找到目标格式即可转换</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后按照上述步骤导出</li>
+                </ul>
+                <h3>5.文本文件导出</h3>
+                <ul>
+                    <li>你可以从右部分的打开文件中打开，如果能预览成功则点击确定即可转换提取剧本，脚本等</li>
+                    <li>你可以在krkrdump抓取后选择在文件管理区双击查看，预览区成功预览后按照上述步骤导出</li>
+                </ul>
+                <h2>批量导出</h2>
+                勾选文件前的框，然后选择批量导出，选择目标格式即可
+            </div>
+            <h2>你也可以看这个视频来学习如何使用Ena ULC</h2>
+            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117699350956366&bvid=BV1sN11ziEyU&cid=44023940199&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="allowfullscreen" ></iframe>
+            <div style="color: brown;">本视频为占位视频，用iframe标签先占位，后续补视频</div>
+            <h3>四、关于软件</h3>
+            
+            <div>本软件的初衷是对krkr的图片文件进行转换，但是做着做着，功能越来越多，索性就都做了吧。希望这个软件能在一些小众格式，例如amv上发挥自己的作用。</div>
+            <div style="color: blue;">至于为什么叫Ena，因为我记得我当时找文件很费劲，做这个工具的初衷是为了归类和解析文件，我原来的感觉就像惠凪没带眼镜一样，就用了她，图我记得也是来自她没带眼镜看不清东西的那张sd图（推完有点久远了，但我记得是），大致就因为这个吧</div>
+           
+        </div>
+    </div>
+    <script>
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.onclick = async () => {
+    const id = btn.dataset.target;
+    const text = document.getElementById(id).innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.classList.add('ok');
+    } catch {
+      // 降级方案
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.classList.add('ok');
+    }
+    setTimeout(() => btn.classList.remove('ok'), 1500);
+  }
+})
+</script>
+</body>
+</html>
